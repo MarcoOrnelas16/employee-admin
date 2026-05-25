@@ -10,7 +10,7 @@ const envSchema = z.object({
   DB_PORT: z.coerce.number().default(5432),
   DB_NAME: z.string().default("employee_admin"),
   DB_USER: z.string().default("postgres"),
-  DB_PASSWORD: z.string().default("postgres"),
+  DB_PASSWORD: z.string(),
   JWT_SECRET: z.string().min(16),
   JWT_REFRESH_SECRET: z.string().min(16),
   JWT_EXPIRES_IN: z.string().default("15m"),

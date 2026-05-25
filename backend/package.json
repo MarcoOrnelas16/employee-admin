@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "tsx watch src/config/app.ts",
+    "dev": "tsx watch src/config/main.ts",
     "build": "tsc",
-    "start": "node dist/config/app.js",
+    "start": "node dist/config/main.js",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch --passWithNoTests",
     "lint": "eslint src/"
