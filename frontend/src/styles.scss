@@ -1,0 +1,22 @@
+@use 'styles/theme';
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+a { color: #06b6d4; text-decoration: none; }
+a:hover { color: #22d3ee; }
+
+.card {
+  background-color: #1e293b;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.text-secondary { color: #94a3b8; }
