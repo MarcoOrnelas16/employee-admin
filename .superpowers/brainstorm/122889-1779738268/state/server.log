@@ -1,0 +1,11 @@
+{"type":"server-started","port":50683,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:50683","screen_dir":"/home/marco/personal/employee-admin/.superpowers/brainstorm/122889-1779738268/content","state_dir":"/home/marco/personal/employee-admin/.superpowers/brainstorm/122889-1779738268/state"}
+{"type":"screen-added","file":"/home/marco/personal/employee-admin/.superpowers/brainstorm/122889-1779738268/content/accent-colors.html"}
+{"source":"user-event","type":"click","text":"Cyan / Teal\n      \n        \n        \n        \n      \n      Fresco, técnico, moderno","choice":"cyan","id":null,"timestamp":1779738594498}
+{"source":"user-event","type":"click","text":"Cyan / Teal\n      \n        \n        \n        \n      \n      Fresco, técnico, moderno","choice":"cyan","id":null,"timestamp":1779738603826}
+{"source":"user-event","type":"click","text":"Cyan / Teal\n      \n        \n        \n        \n      \n      Fresco, técnico, moderno","choice":"cyan","id":null,"timestamp":1779738604593}
+{"source":"user-event","type":"click","text":"Cyan / Teal\n      \n        \n        \n        \n      \n      Fresco, técnico, moderno","choice":"cyan","id":null,"timestamp":1779738604801}
+{"source":"user-event","type":"click","text":"Amber / Gold\n      \n        \n        \n        \n      \n      Cálido, corporativo, profesional","choice":"amber","id":null,"timestamp":1779738607917}
+{"source":"user-event","type":"click","text":"Emerald / Green\n      \n        \n        \n        \n      \n      Natural, crecimiento, estable","choice":"emerald","id":null,"timestamp":1779738608311}
+{"type":"screen-added","file":"/home/marco/personal/employee-admin/.superpowers/brainstorm/122889-1779738268/content/waiting.html"}
+{"type":"screen-added","file":"/home/marco/personal/employee-admin/.superpowers/brainstorm/122889-1779738268/content/waiting-2.html"}
+{"type":"server-stopped","reason":"idle timeout"}
