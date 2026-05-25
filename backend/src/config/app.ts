@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import { errorHandler } from "../presentation/middleware/errorHandler";
+import { createRouter } from "../presentation/routes";
 
 export async function createApp() {
   const app = express();
@@ -12,7 +13,7 @@ export async function createApp() {
   app.use(morgan("dev"));
   app.use(express.json());
 
-  // Routes will be registered here via router
+  app.use("/api", createRouter());
 
   app.use(errorHandler);
 
