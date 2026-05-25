@@ -31,9 +31,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "tsx watch src/config/app.ts",
+    "dev": "tsx watch src/config/main.ts",
     "build": "tsc",
-    "start": "node dist/config/app.js",
+    "start": "node dist/config/main.js",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch --passWithNoTests",
     "lint": "eslint src/"
@@ -270,44 +270,48 @@ export function errorHandler(
 }
 ```
 
-- [ ] **Create backend/src/config/app.ts**
+- [ ] **Create backend/src/config/main.ts** (entry point with graceful shutdown)
 
 ```typescript
 import "reflect-metadata";
+import { createApp } from "./app";
+import { env } from "./env";
+import { AppDataSource } from "../infrastructure/persistence/dataSource";
+
+async function main() {
+  const app = await createApp();
+  const server = app.listen(env.PORT, () => {
+    console.log(`Server running on port ${env.PORT}`);
+  });
+  const shutdown = async () => {
+    console.log("Shutting down...");
+    server.close();
+    if (AppDataSource.isInitialized) await AppDataSource.destroy();
+    process.exit(0);
+  };
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
+}
+main().catch((err) => { console.error(err); process.exit(1); });
+```
+
+- [ ] **Create backend/src/config/app.ts**
+
+```typescript
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-import { env } from "./env";
 import { errorHandler } from "../presentation/middleware/errorHandler";
-import { AppDataSource } from "../infrastructure/persistence/dataSource";
-import { container } from "tsyringe";
-import { registerDependencies } from "../infrastructure/di/container";
 
 export async function createApp() {
   const app = express();
-
   app.use(cors({ origin: "http://localhost:4200", credentials: true }));
   app.use(helmet());
   app.use(morgan("dev"));
   app.use(express.json());
-
-  await AppDataSource.initialize();
-  registerDependencies();
-
-  // Routes will be registered here via router
-
   app.use(errorHandler);
-
   return app;
-}
-
-if (require.main === module) {
-  createApp().then((app) => {
-    app.listen(env.PORT, () => {
-      console.log(`Server running on port ${env.PORT}`);
-    });
-  });
 }
 ```
 
