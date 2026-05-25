@@ -23,6 +23,9 @@ export class TimeEntry {
   }
 
   approve(approver: User): void {
+    if (this.status !== "pending") {
+      throw new Error(`Cannot approve time entry in status: ${this.status}`);
+    }
     this.status = "approved";
     this.approvedBy = approver;
     this.approvedAt = new Date();
@@ -30,6 +33,9 @@ export class TimeEntry {
   }
 
   reject(): void {
+    if (this.status !== "pending") {
+      throw new Error(`Cannot reject time entry in status: ${this.status}`);
+    }
     this.status = "rejected";
     this.updatedAt = new Date();
   }

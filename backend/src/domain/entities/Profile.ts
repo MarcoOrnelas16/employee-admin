@@ -5,6 +5,8 @@ import { Region } from "./Region";
 import { Seniority } from "./Seniority";
 
 export class Profile {
+  private _skills: Skill[];
+
   constructor(
     public readonly id: string,
     public readonly userId: string,
@@ -14,23 +16,29 @@ export class Profile {
     public location: Location | null,
     public region: Region | null,
     public seniority: Seniority | null,
-    public skills: Skill[],
+    skills: Skill[],
     public readonly createdAt: Date,
     public updatedAt: Date
-  ) {}
+  ) {
+    this._skills = [...skills];
+  }
+
+  get skills(): readonly Skill[] {
+    return this._skills;
+  }
 
   addSkill(skill: Skill): void {
-    const existing = this.skills.findIndex((s) => s.name === skill.name);
+    const existing = this._skills.findIndex((s) => s.name === skill.name);
     if (existing >= 0) {
-      this.skills[existing] = skill;
+      this._skills[existing] = skill;
     } else {
-      this.skills.push(skill);
+      this._skills.push(skill);
     }
     this.updatedAt = new Date();
   }
 
   removeSkill(name: string): void {
-    this.skills = this.skills.filter((s) => s.name !== name);
+    this._skills = this._skills.filter((s) => s.name !== name);
     this.updatedAt = new Date();
   }
 }

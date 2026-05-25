@@ -439,18 +439,23 @@ export class Profile {
     public updatedAt: Date
   ) {}
 
+  private _skills: Skill[];
+
+  constructor(... skills: Skill[] ...) {
+    this._skills = [...skills];
+  }
+
+  get skills(): readonly Skill[] { return this._skills; }
+
   addSkill(skill: Skill): void {
-    const existing = this.skills.findIndex((s) => s.name === skill.name);
-    if (existing >= 0) {
-      this.skills[existing] = skill;
-    } else {
-      this.skills.push(skill);
-    }
+    const existing = this._skills.findIndex((s) => s.name === skill.name);
+    if (existing >= 0) { this._skills[existing] = skill; }
+    else { this._skills.push(skill); }
     this.updatedAt = new Date();
   }
 
   removeSkill(name: string): void {
-    this.skills = this.skills.filter((s) => s.name !== name);
+    this._skills = this._skills.filter((s) => s.name !== name);
     this.updatedAt = new Date();
   }
 }
@@ -515,6 +520,7 @@ export class TimeEntry {
   }
 
   approve(approver: User): void {
+    if (this.status !== "pending") throw new Error(`Cannot approve time entry in status: ${this.status}`);
     this.status = "approved";
     this.approvedBy = approver;
     this.approvedAt = new Date();
@@ -522,6 +528,7 @@ export class TimeEntry {
   }
 
   reject(): void {
+    if (this.status !== "pending") throw new Error(`Cannot reject time entry in status: ${this.status}`);
     this.status = "rejected";
     this.updatedAt = new Date();
   }
